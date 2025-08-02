@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Jogos Aleatórios (Ex:Mega Sena)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toggle-dark">
+    <label>
+      🌙 <input type="checkbox" id="modoEscuro"> Modo Escuro
+    </label>
+  </div>
+
+  <h1 class="h1">Gerador de Jogos Aleatórios (Ex:Mega Sena)</h1>
+
+  <div class="controls">
+    <label>Qtd. Jogos: <input type="number" id="qtdJogos" min="1" value="5"></label>
+    <label>Qtd. Números por Jogo: <input type="number" id="qtdNumeros" min="1" value="6"></label>
+    <label>Número Máximo: <input type="number" id="numeroMaximo" min="1" value="60"></label><br>
+    <label><input type="checkbox" id="ordenar" checked> Ordenar números</label><br>
+    <button onclick="gerarJogos()"gerarJogos">Gerar Jogos</button>
+  </div>
+
+  <div id="resultado"></div>
+
+  <div class="actions">
+    <button onclick="baixarTxt()">📄 Baixar .txt</button>
+    <button onclick="baixarCsv()">📊 Baixar .csv</button>
+    <button onclick="window.print()">🖨️ Imprimir</button>
+    <button onclick="limparJogos()">🗑️ Limpar Jogos</button>
+  </div>
+
+  <script>
+    const resultadoDiv = document.getElementById("resultado");
+    const modoEscuroToggle = document.getElementById("modoEscuro");
+
+    // Carrega modo escuro e jogos salvos
+    window.onload = () => {
+      if (localStorage.getItem("modoEscuro") === "true") {
+        document.body.classList.add("dark");
+        modoEscuroToggle.checked = true;
+      }
+
+      const jogosSalvos = JSON.parse(localStorage.getItem("jogosSalvos") || "[]");
+      if (jogosSalvos.length > 0) renderizarJogos(jogosSalvos);
+    };
+
+    modoEscuroToggle.addEventListener("change", () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("modoEscuro", modoEscuroToggle.checked);
+    });
+
+    function gerarNumerosUnicos(qtdNumeros, numeroMaximo, ordenar) {
+      const numeros = new Set();
+      while (numeros.size < qtdNumeros) {
+        numeros.add(parseInt(Math.random() * numeroMaximo + 1));
+      }
+      const array = Array.from(numeros);
+      return ordenar ? array.sort((a, b) => a - b) : array;
+    }
+
+    function gerarJogos() {
+      const qtdJogos = parseInt(document.getElementById("qtdJogos").value);
+      const qtdNumeros = parseInt(document.getElementById("qtdNumeros").value);
+      const numeroMaximo = parseInt(document.getElementById("numeroMaximo").value);
+      const ordenar = document.getElementById("ordenar").checked;
+
+      if (qtdNumeros > numeroMaximo) {
+        alert("A quantidade de números por jogo não pode ser maior que o número máximo.");
+        return;
+      }
+
+      const jogos = [];
+      const jogosStr = new Set();
+
+      while (jogos.length < qtdJogos) {
+        const jogo = gerarNumerosUnicos(qtdNumeros, numeroMaximo, ordenar);
+        const chave = jogo.join("-");
+        if (!jogosStr.has(chave)) {
+          jogos.push(jogo);
+          jogosStr.add(chave);
+        }
+      }
+
+      localStorage.setItem("jogosSalvos", JSON.stringify(jogos));
+      renderizarJogos(jogos);
+    }
+
+    function renderizarJogos(jogos) {
+      resultadoDiv.innerHTML = "";
+      jogos.forEach((jogo, idx) => {
+        const div = document.createElement("div");
+        div.className = "jogo";
+        jogo.forEach(n => {
+          const bola = document.createElement("div");
+          bola.className = "bola";
+          bola.textContent = n.toString().padStart(2, "0");
+          div.appendChild(bola);
+        });
+        resultadoDiv.appendChild(div);
+      });
+    }
+
+    function baixarTxt() {
+      const jogos = JSON.parse(localStorage.getItem("jogosSalvos") || "[]");
+      if (!jogos.length) return alert("Nenhum jogo para exportar.");
+      const conteudo = jogos.map(j => j.join(", ")).join("\n");
+      baixarArquivo("jogos.txt", conteudo);
+    }
+
+    function baixarCsv() {
+      const jogos = JSON.parse(localStorage.getItem("jogosSalvos") || "[]");
+      if (!jogos.length) return alert("Nenhum jogo para exportar.");
+      const conteudo = jogos.map(j => j.join(",")).join("\n");
+      baixarArquivo("jogos.csv", conteudo);
+    }
+
+    function baixarArquivo(nome, conteudo) {
+      const blob = new Blob([conteudo], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nome;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function limparJogos() {
+      localStorage.removeItem("jogosSalvos");
+      resultadoDiv.innerHTML = "";
+    }
+  </script>
+</body>
+<footer class="rodape">
+    <p>Desenvolvido por: MARodrigues - ver. 2.0 </p>
+</footer>
+</html>

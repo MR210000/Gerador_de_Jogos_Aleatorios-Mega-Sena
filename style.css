@@ -1,0 +1,137 @@
+     :root {
+      --bg: #f4f4f4;
+      --text: #111;
+      --card: #fff;
+    }
+
+    body.dark {
+      --bg: #1e1e1e;
+      --text: #eee;
+      --card: #2c2c2c;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .h1 {
+      text-align: center;
+      --text: yellow; 
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: var(--text); 
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      background-color: green;
+      padding: 5px;
+      border-radius: 10px;
+        }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      color: red;
+      border-radius: 10px;
+    }
+
+    input, button, select {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 10px;
+    }
+
+   button[onclick] {
+      color: rgb(255, 0, 0);
+      border-radius: 10px;
+    } 
+
+    .jogo {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: var(--card);
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 10px;
+      margin: 10px auto;
+      width: fit-content;
+    }
+
+    .bola {
+      width: 40px;
+      height: 40px;
+      margin: 5px;
+      background: #2e7d32;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .toggle-dark {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 5px;
+      }
+      .h1 {
+        font-size: 18px;
+        padding: 3px;
+      }
+      .controls, .actions {
+        flex-direction: column;
+        align-items: stretch;
+        font-size: 14px;
+      }
+      input, button, select {
+        font-size: 14px;
+        padding: 8px;
+        margin: 3px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .jogo {
+        padding: 5px;
+        margin: 5px auto;
+      }
+      .bola {
+      width: 28px;
+      height: 28px;
+      font-size: 12px;
+      }
+      .rodape {
+        font-size: 12px;
+        padding: 2px;
+      }
+}     
+  
+    .rodape {
+        position: relative;
+        text-align: center;        
+        font-size: 14px;
+        margin-bottom: 2px;
+        margin-top: 5px;
+        color: #ffffff;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        background-color: rgb(142, 1, 1);
+        padding: 1px;
+        border-radius: 10px;
+        margin: 20px auto;
+        } 
+    
